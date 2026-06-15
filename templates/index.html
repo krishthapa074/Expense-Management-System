@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>💰 Personal Expense Manager</h1>
+  
+  {% if warning %}
+  <div class="warning {{ warning_class }}">{{ warning }}</div>
+{% endif %}
+
+
+  <h3>Current Budget: ₹{{ budget }}</h3>
+  <h3>Total Expenses: ₹{{ total }}</h3>
+
+  <a href="/add" class="btn">Add Expense</a>
+  <a href="/reset" class="btn" onclick="return confirm('Are you sure you want to reset all expenses?');">Reset Expenses</a>
+
+  <a href="/set_budget" class="btn">Set Budget</a>
+
+  <table>
+    <tr>
+      <th>Amount (₹)</th>
+      <th>Category</th>
+      <th>Description</th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+      <td>{{ e.amount }}</td>
+      <td>{{ e.category }}</td>
+      <td>{{ e.desc }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

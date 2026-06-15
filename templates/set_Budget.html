@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Set Budget</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Set Monthly Budget</h1>
+  <form method="POST">
+    <label>Enter Budget Amount (₹):</label>
+    <input type="number" name="budget" step="0.01" required>
+    <button type="submit">Save Budget</button>
+  </form>
+
+  <p>Current Budget: ₹{{ current_budget }}</p>
+  <a href="/">← Back to Home</a>
+</body>
+</html>
